@@ -9,7 +9,7 @@ export default function Footer() {
             <a href="/other/about" className="hover:underline me-4 md:me-6">About</a>
         </li>
         <li>
-            <a href="/other/privacy" className="hover:underline me-4 md:me-6">Privacy Policy</a>
+            <a href="/privacy" className="hover:underline me-4 md:me-6">Privacy Policy</a>
         </li>
         <li>
             <a href="/other/license" className="hover:underline me-4 md:me-6">Licensing</a>

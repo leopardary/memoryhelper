@@ -28,6 +28,28 @@ export default async function Home(props: {
       {totalPages > 1 && (
         <PaginationBar currentPage={currentPage} totalPages={totalPages} />
       )}
+
+      <section className="w-full max-w-3xl mt-10 border-t border-gray-200 pt-6 pb-4 text-gray-700 leading-relaxed">
+        <h2 className="text-xl font-semibold mb-3">About MemoryHelper</h2>
+        <p className="mb-3">
+          MemoryHelper is an educational learning platform that helps students
+          learn Chinese characters and Mandarin (Grades 1–6 lessons), Bible
+          reading, English, math, and Spanish, using spaced repetition,
+          quizzes, and progress tracking. Sign in with Google is used only to
+          authenticate your account and sync your learning progress across
+          devices; we access only your basic profile information (name, email
+          address, and profile picture if provided). MemoryHelper does not use
+          Google APIs or Google user data to create, edit, or distribute
+          AI-generated intimate imagery or any sexual content, and does not
+          sell Google user data or use it for advertising or AI model
+          training.
+        </p>
+        <p>
+          <a href="/privacy" className="text-blue-600 hover:underline">
+            Privacy Policy
+          </a>
+        </p>
+      </section>
     </div>
   );
 }
