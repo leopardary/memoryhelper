@@ -49,17 +49,17 @@ async function handler(req: Request) {
     const link = `${RESET_PAGE}?token=${token}`;
     await sendMail(
       user.email,
-      "MemoryHelper 密码重置 / Reset your password",
+      "MandarinLearner 密码重置 / Reset your password",
       [
         "您好，",
         "",
-        "我们收到了重置 MemoryHelper 账号密码的请求。点击下面的链接设置新密码（1 小时内有效，只能使用一次）：",
+        "我们收到了重置 MandarinLearner 账号密码的请求。点击下面的链接设置新密码（1 小时内有效，只能使用一次）：",
         "",
         link,
         "",
         "如果这不是您本人的操作，请忽略这封邮件，您的密码不会被更改。",
         "",
-        "MemoryHelper",
+        "MandarinLearner",
       ].join("\n")
     );
     return generic;
