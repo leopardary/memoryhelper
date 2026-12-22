@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { verifyRefreshToken, generateAccessToken } from "@/lib/utils/jwt";
+import { corsPreflight, withCors } from "@/lib/utils/cors";
 
-export async function POST(req: Request) {
+export const OPTIONS = corsPreflight;
+
+async function handler(req: Request) {
   try {
     const { refreshToken } = await req.json();
 
@@ -22,4 +25,9 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid or expired refresh token" }, { status: 401 });
   }
+}
+
+// CORS wrapper so the textbook static site can refresh cross-origin.
+export async function POST(req: Request) {
+  return withCors(req, await handler(req));
 }

@@ -5,10 +5,13 @@ import bcrypt from "bcryptjs";
 import { OAuth2Client } from "google-auth-library";
 import { env } from "@/lib/env";
 import { findOrCreateUser } from "@/lib/db/api/user";
+import { corsPreflight, withCors } from "@/lib/utils/cors";
+
+export const OPTIONS = corsPreflight;
 
 const googleClient = new OAuth2Client(env.GOOGLE_CLIENT_ID);
 
-export async function POST(req: Request) {
+async function handler(req: Request) {
   try {
     const { email, password, googleIdToken } = await req.json();
 
@@ -84,4 +87,9 @@ export async function POST(req: Request) {
     console.error("Mobile sign-in error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
+}
+
+// CORS wrapper so the textbook static site can sign in cross-origin.
+export async function POST(req: Request) {
+  return withCors(req, await handler(req));
 }
