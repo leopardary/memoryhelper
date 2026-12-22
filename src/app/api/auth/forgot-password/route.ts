@@ -10,7 +10,7 @@ export const OPTIONS = corsPreflight;
 
 const RESET_PAGE =
   process.env.PASSWORD_RESET_URL ||
-  "https://mandarinleopardary.vercel.app/reset.html";
+  "https://www.mandarinlearner.com/reset.html";
 
 // POST /api/auth/forgot-password {email}
 // Always returns the same generic response so the endpoint cannot be used

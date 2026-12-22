@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 // Origins allowed to call the textbook / mobile-auth APIs from a browser.
 // The original Grades 1-6 textbook site is a separate static deployment.
 const ALLOWED_ORIGINS = new Set([
+  "https://www.mandarinlearner.com",
+  "https://mandarinlearner.com",
   "https://mandarinleopardary.vercel.app",
   "http://localhost:3000",
   "http://localhost:8000",
