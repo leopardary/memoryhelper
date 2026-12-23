@@ -2,7 +2,7 @@
 // Dependency-free (Node 18+ crypto + fetch), adapted from the prepared
 // apple-signin-backend.ts module (2026-12-13) and extended to accept both
 // app bundle IDs as audiences:
-//   com.mandarinlearner.app  (MandarinLearner iOS)
+//   com.mandarinlearner.ios  (MandarinLearner iOS)
 //   com.memory-helper.app    (MemoryHelper iOS)
 // Override with APPLE_CLIENT_IDS (comma-separated) if bundle IDs change.
 //
@@ -22,7 +22,7 @@
 import { createPublicKey, createSign, createVerify } from "node:crypto";
 
 export const DEFAULT_APPLE_CLIENT_IDS = [
-  "com.mandarinlearner.app",
+  "com.mandarinlearner.ios",
   "com.memory-helper.app",
 ];
 
@@ -66,7 +66,7 @@ function b64urlDecode(segment: string): Buffer {
   return Buffer.from(segment.replace(/-/g, "+").replace(/_/g, "/"), "base64");
 }
 function b64urlEncode(data: Buffer | string): string {
-  return Buffer.from(data)
+  return (typeof data === "string" ? Buffer.from(data) : data)
     .toString("base64")
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
