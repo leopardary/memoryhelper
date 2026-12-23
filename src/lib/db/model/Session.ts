@@ -9,5 +9,8 @@ const sessionSchema = new mongoose.Schema(
   { timestamps: true, collection: 'sessions' }
 );
 
-const Session = mongoose.model('Session', sessionSchema);
+// Guard against OverwriteModelError on hot reload / double import,
+// matching the other models in this folder.
+const Session =
+  mongoose.models.Session || mongoose.model('Session', sessionSchema);
 export default Session;

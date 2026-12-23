@@ -7,6 +7,14 @@ export interface UserProps {
   email: string;
   imageUrl?: string;
   password?: string;
+  // Sign in with Apple: `sub` claim, the stable per-team identifier.
+  appleId?: string;
+  // Apple refresh token from authorization-code exchange, stored only to
+  // revoke on account deletion. Server-side only, never returned to clients
+  // (schema sets select: false).
+  appleRefreshToken?: string;
+  // Bundle ID the Apple refresh token was issued for (revoke client_id).
+  appleClientId?: string;
   defaultRole: RoleName;  // Fallback role when no specific assignment
   createdAt?: Date;
   updatedAt?: Date;

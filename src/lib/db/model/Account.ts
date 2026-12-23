@@ -19,5 +19,8 @@ const accountSchema = new mongoose.Schema(
 
 accountSchema.index({ provider: 1, providerAccountId: 1 }, { unique: true });
 
-const Account = mongoose.model('Account', accountSchema);
+// Guard against OverwriteModelError on hot reload / double import,
+// matching the other models in this folder.
+const Account =
+  mongoose.models.Account || mongoose.model('Account', accountSchema);
 export default Account;

@@ -11,5 +11,9 @@ const verificationTokenSchema = new mongoose.Schema(
 
 verificationTokenSchema.index({ identifier: 1, token: 1 }, { unique: true });
 
-const VerificationToken = mongoose.model('VerificationToken', verificationTokenSchema);
+// Guard against OverwriteModelError on hot reload / double import,
+// matching the other models in this folder.
+const VerificationToken =
+  mongoose.models.VerificationToken ||
+  mongoose.model('VerificationToken', verificationTokenSchema);
 export default VerificationToken;
